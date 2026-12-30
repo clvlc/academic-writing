@@ -1,15 +1,15 @@
 ---
-name: yolov10-academic-style
-description: Revise or draft computer-vision and deep-learning paper prose in the language style of the YOLOv10 NeurIPS paper. Provides section-level templates for the abstract, introduction, related work, method, experiments and conclusion, connective and contribution phrasing, result-sentence patterns, concrete before/after rewrites, and a run-preserving docx editing workflow that keeps equations, tables, figures, citations, numbers and sub/superscript formatting intact. Load when asked to polish, rewrite, or align a manuscript with YOLOv10's academic writing style.
+name: cv-academic-style
+description: Draft, revise, and polish English research papers in computer vision and deep learning. Use for section structure, academic phrasing, experimental comparisons, and Word manuscript editing that preserves equations, citations, data, and formatting.
 ---
 
-# YOLOv10-style academic writing
+# Academic writing for computer vision and deep learning
 
-Distilled from *YOLOv10: Real-Time End-to-End Object Detection* (arXiv:2405.14458, NeurIPS 2024) and applied to a complete manuscript revision. Suited to CV/ML systems papers: detectors, quantizers, accelerators, and other experimental deep-learning papers.
+Help readers follow the research question, the proposed method, and the evidence supporting each conclusion. Adapt the templates to the manuscript and the target venue.
 
 ## When to use
 
-Load when the user asks to revise, polish, or draft a paper/manuscript "in YOLOv10 style" or "参考 YOLOv10 的语言风格", or asks for academic language polishing of a CV/ML paper.
+Use this skill for full manuscripts or individual sections, including requests such as “润色英文摘要” and “改写实验分析，明确比较条件和结果”.
 
 ## The fingerprint: voice and vocabulary
 
@@ -17,17 +17,17 @@ The style reads as confident, tightly scaffolded systems prose. Every paragraph 
 
 **Connectives and their roles**
 
-| Device | Role | YOLOv10 example |
+| Device | Role | Example |
 |---|---|---|
 | `Specifically,` | zoom into a mechanism or setup | "Specifically, we first leverage the pointwise convolution…" |
-| `Notably,` / `Importantly,` | highlight a surprising or key fact | "Notably, YOLOv10-S / X achieves 1.8× and 1.3× faster…" |
+| `Notably,` / `Importantly,` | highlight a key finding | "Notably, the largest gain occurs on small objects." |
 | `Besides,` / `Moreover,` / `Furthermore,` | add a second problem or contribution | "Besides, the design of various components… lacks inspection…" |
-| `However,` / `Nevertheless,` | state the gap or limitation | "However, the reliance on NMS… hampers the end-to-end deployment…" |
+| `However,` / `Nevertheless,` | state a limitation | "However, the method requires labeled calibration data." |
 | `By contrast,` / `In contrast,` / `Differently,` / `Different from these methods, we` | position against prior work | "Different from these methods, we consider an existing mapping…" |
-| `To this end,` | bridge problem → solution | "To this end, we first present the consistent dual assignments…" |
+| `To this end,` | connect the problem to the solution | "To this end, we estimate the error at each layer." |
 | `As a result,` / `Consequently,` / `Therefore,` | state the consequence | "Consequently, the error is invisible to a comparison of integer codes." |
 | `It can be observed that` | objective evidence claim | "It can be observed that deep stages… exhibit lower intrinsic rank." |
-| `As shown in Fig./Tab. X,` | anchor a sentence to evidence | "As shown in Tab. 1, our YOLOv10 achieves…" |
+| `As shown in Fig./Tab. X,` | connect a claim to evidence | "As shown in Table 1, the two models achieve similar accuracy." |
 
 **Contribution verbs:** present, propose, introduce, explore, advocate, present a novel / an effective / a holistic X.
 
@@ -63,7 +63,7 @@ Open subsections with `Specifically, …`, define notation with `Consider … / 
 ### Experiments
 - Setup: `We evaluate X, Y and Z on … All settings use …`
 - Results: `As shown in Tab. 1, … Notably, … By contrast, … well demonstrating its effectiveness.`
-- Analyses: bullet paragraphs with a bold run-in label, e.g. `• Lightweight classification head. We analyze … As shown in Tab. 6, …`
+- Analyses: bullet paragraphs with a bold run-in label, e.g. `• Calibration set size. We analyze … As shown in Tab. 6, …`
 
 ### Conclusion (mirror of the abstract)
 `In this paper, we target both <A> and <B>. For <A>, we present … For <B>, we introduce … These bring our <name>, a new … Extensive experiments show that … well demonstrating its superiority.`
@@ -80,7 +80,7 @@ Open subsections with `Specifically, …`, define notation with `Consider … / 
 
 **Conclusion**
 - Before: "The precision needed to localize an object can be inferred from how a decoder transforms its coordinates…"
-- After: "In this paper, we show that the precision needed to localize an object can be inferred from how a decoder transforms its coordinates. For precision allocation, we present … For the calibrated graph, we introduce … These bring an approach that recovers 16.06 AP points for YOLO26s… Extensive experiments show that …, well demonstrating the effectiveness of our method."
+- After: "In this paper, we show that the precision needed to localize an object can be inferred from how a decoder transforms its coordinates. For precision allocation, we present … For the calibrated graph, we introduce … These bring an approach that recovers 16.06 AP points for the evaluated detector… Extensive experiments show that …, well demonstrating the effectiveness of our method."
 
 ## Editing constraints (do not violate)
 
@@ -92,7 +92,7 @@ Open subsections with `Specifically, …`, define notation with `Consider … / 
 ## docx workflow (when the manuscript is a Word file)
 
 1. Extract text: dump paragraphs with python-docx, marking which contain OMML math (`m:oMath`) and images (`pic:pic`); those are display equations/figures and stay untouched.
-2. Check the style-reference PDF's text (pypdf) before writing, and rewrite prose paragraph by paragraph against the templates above.
+2. If the user supplies a reference PDF, review its text before editing. Revise each paragraph using the relevant section guidance.
 3. Apply edits run-by-run, never by assigning `paragraph.text` (that drops run formatting). Rebuild each paragraph's runs from (text, vertAlign) segments and copy `rPr` from representative original runs so subscripts/superscripts (e.g. d_l, 2^k, A_i) keep their `w:vertAlign`.
 4. Verify: table count, math-paragraph count, image count unchanged; re-dump the text and diff-read; confirm every number survived.
 5. Deliver the revised file and summarize the style changes (what was rewritten, what was preserved).
